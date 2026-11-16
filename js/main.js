@@ -61,11 +61,11 @@
 	});
 
 	/*------------------------------------------------------------
-		MV：写真のクロスフェード（4秒表示 → 1.2秒でフェード。Figma の After Delay 4000ms / 1.2s と同じ）
+		MV：写真5枚のクロスフェード（4秒表示 → 1.2秒でフェード。Figma の After Delay 4000ms / 1.2s と同じ）
 	------------------------------------------------------------*/
 	var slide = document.querySelector('.js-mvSlide');
 	var mvCatch = document.querySelector('.js-mvCatch');
-	var WHITE_CATCH_SLIDE = 3; // キャッチを白にする写真（0 始まり。4枚目。2026-10-22 ユーザー指示）
+	var DARK_SLIDES = [1, 4]; // 暗い写真（0 始まり。2・5枚目）。キャッチを白文字＋黒のぼかしにする（2026-11-16 Figma「HeroImage_Fade_Slideshow_1116」）
 	if (slide) {
 		var imgs = slide.querySelectorAll('img');
 		var current = 0;
@@ -74,7 +74,7 @@
 				imgs[current].classList.remove('is-active');
 				current = (current + 1) % imgs.length;
 				imgs[current].classList.add('is-active');
-				if (mvCatch) mvCatch.classList.toggle('is-white', current === WHITE_CATCH_SLIDE);
+				if (mvCatch) mvCatch.classList.toggle('is-dark', DARK_SLIDES.indexOf(current) !== -1);
 			}, 5200);
 		}
 	}

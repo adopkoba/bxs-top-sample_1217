@@ -11,8 +11,9 @@
 	英字ループと背景グラデ（.gradArea）が写真の上をスクロールしていく
 ------------------------------------------------------------*/
 #main .mv {
+	--mv-h: max(76.8rem, min(56.22vw, 94.5rem));
 	position: relative;
-	height: max(76.8rem, min(56.22vw, 94.5rem));
+	height: var(--mv-h);
 }
 #main .mvSlide {
 	position: fixed;
@@ -36,6 +37,18 @@
 }
 #main .mvSlide img.is-active {
 	opacity: 1;
+}
+/* PC：写真の切り出しはカンプ（1366×768）基準（2026-11-16 ユーザー指示）。
+   写真の高さは常に MV の高さ（1366px で 768px）・上端そろえ → ブラウザの高さを変えても切り出しは変わらない。
+   画面が MV より高いとき、写真の下は白（.mvSlide の背景） */
+@media all and (min-width: 897px) {
+	#main .mvSlide {
+		background: #fff;
+	}
+	#main .mvSlide img {
+		height: var(--mv-h);
+		object-position: center top;
+	}
 }
 /* 重要なお知らせ */
 #main .newsBar {
@@ -83,25 +96,57 @@
 	font-size: 1.4rem;
 	line-height: 2.2rem;
 }
-/* キャッチコピー（2026-10-22 Figma「PC_トップページ_C」：文字 #1A1A1A、キャップ上端 y391。C 案には MV の影「Rectangle 4258」が無いので外した）
-   行ボックスの上端＝391 −（73.84 ÷ 2 − 0.297 × 52）＝369.5。4枚目の写真のときだけ白（ユーザー指示。写真と同じ 1.2 秒で切替） */
+/* キャッチコピー（2026-11-16 Figma「HeroImage_Fade_Slideshow_1116」11342:21263：copy は x61・y282（ページでは y391）、50px（「設備」「使命」だけ 52px・#009CE5）、行間 142%、字間 3%）
+   行ボックスの高さは 52px の行に合わせて 73.84px で固定（前回までの位置 top 36.95rem はそのまま）
+   明るい写真：文字 #3A5F74、後ろに白のぼかし文字（白・線 6px 外側・レイヤーブラー 7.1）
+   暗い写真（2・5枚目。.is-dark）：文字が白、後ろのぼかしが #1A1A1A（線は 60%）。写真と同じ 1.2 秒で切替 */
 #main .mvCatch {
+	--catch-color: #3a5f74;
+	--glow-color: #fff;
+	--glow-stroke: #fff;
 	position: absolute;
 	top: 36.95rem;
 	left: 6.3rem;
 	z-index: 1;
-	color: var(--color-text);
-	transition: color 1.2s ease;
-	font-size: 5.2rem;
+	color: var(--catch-color);
+	font-size: 5rem;
 	font-weight: 700;
-	line-height: 1.42;
+	line-height: 7.384rem;
 	letter-spacing: 0.03em;
 }
-#main .mvCatch .line {
-	display: block;
+#main .mvCatch.is-dark {
+	--catch-color: #fff;
+	--glow-color: #1a1a1a;
+	--glow-stroke: rgba(26, 26, 26, 0.6);
 }
-#main .mvCatch.is-white {
-	color: #fff;
+#main .mvCatch .line {
+	position: relative;
+	z-index: 0;
+	display: block;
+	white-space: nowrap;
+	color: var(--catch-color);
+	transition: opacity 1s ease var(--delay, 0s), transform 1.2s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s), color 1.2s ease; /* .js-fade（base.css）＋文字色の切替 */
+}
+#main .mvCatch .key {
+	font-size: 5.2rem;
+	line-height: 1; /* 大きい文字で行の高さが広がらないように */
+	color: #009ce5;
+}
+#main .mvCatch .glow {
+	position: absolute;
+	top: 0;
+	left: 0;
+	z-index: -1;
+	color: var(--glow-color);
+	-webkit-text-stroke: 1.2rem var(--glow-stroke); /* Figma は外側 6px → 中央線 12px の外半分 */
+	paint-order: stroke fill;
+	filter: blur(0.355rem); /* Figma のレイヤーブラー 7.1 ＝ CSS の blur 3.55px */
+	transition: color 1.2s ease, -webkit-text-stroke-color 1.2s ease;
+	pointer-events: none;
+	user-select: none;
+}
+#main .mvCatch .glow .key {
+	color: inherit;
 }
 @media all and (min-width: 897px) {
 	#main .newsBar:hover .txt {
@@ -138,11 +183,19 @@
 	#main .newsBar .txt br {
 		display: none;
 	}
-	/* SP（Figma に SP デザインなし・仮）：PC と同じく黒文字（4枚目は白）。写真の上部に置く */
+	/* SP（Figma に SP デザインなし・仮）：PC と同じ色・ぼかし（PC の約半分の大きさ）。写真の上部に置く */
 	#main .mvCatch {
 		top: calc(var(--header-h) + 8.4rem + 2.8rem);
 		left: 2rem;
 		font-size: 2.6rem;
+		line-height: 1.42;
+	}
+	#main .mvCatch .key {
+		font-size: 2.7rem;
+	}
+	#main .mvCatch .glow {
+		-webkit-text-stroke-width: 0.6rem;
+		filter: blur(0.2rem);
 	}
 }
 
