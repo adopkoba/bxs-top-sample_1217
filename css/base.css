@@ -25,7 +25,7 @@
 	--color-text: #1a1a1a;
 	--color-bg: #fff;
 	--color-blue: #009ce5;    /* Figma：青 */
-	--color-navy: #184080;    /* Figma：lp青 */
+	--color-navy: #115089;    /* Figma：LP-青-1105（2026-12-17 LP青 #184080 から変更） */
 	--color-navy2: #122d59;   /* Figma：ネイビー */
 	--color-hover: #0077be;   /* ボタン hover の色（2026-10-13 カンプ） */
 	--color-red: #dc2d2d;     /* Figma：ヘッダーcta-赤 */
@@ -196,18 +196,49 @@ button {
 	flex-shrink: 0;
 }
 #gHeader .gNavi {
+	height: 100%;
 	margin-left: auto;
 }
-#gHeader .gNavi ul {
+#gHeader .gNavi > ul {
+	height: 100%;
 	display: flex;
 	gap: 4rem;
 }
-#gHeader .gNavi a {
+#gHeader .gNavi > ul > li {
+	position: relative;
+	display: flex;
+	align-items: center;
+}
+#gHeader .gNavi > ul > li > a {
 	display: block;
 	font-size: 1.6rem;
 	font-weight: 500;
 	line-height: 2.4rem;
 	white-space: nowrap;
+	transition: color 0.3s;
+}
+/* ドロップダウン（2026-12-17 Figma「header_megamenu_〇〇-1124」バリアント2）
+   ヘッダーの下端にぴったり付く #3F3F3F の角丸 6px のパネル。項目の中央にそろえる。文字 16px 白・行の高さ 41px、内側の余白は文字の上下左右 40px */
+#gHeader .gNavi .drop {
+	position: absolute;
+	top: 100%;
+	left: 50%;
+	padding: 2.4rem 4rem;
+	background: var(--color-btn);
+	border-radius: 0.6rem;
+	box-shadow: 0 0 1rem rgba(0, 0, 0, 0.3);
+	opacity: 0;
+	visibility: hidden;
+	transform: translateX(-50%);
+	transition: opacity 0.3s, visibility 0.3s;
+}
+#gHeader .gNavi .drop a {
+	display: block;
+	color: #fff;
+	font-size: 1.6rem;
+	line-height: 4.1rem;
+	white-space: nowrap;
+	transition: opacity 0.3s;
 }
 #gHeader .hContact {
 	position: relative;
@@ -259,8 +290,17 @@ button {
 	transform: rotate(-30deg);
 }
 @media all and (min-width: 1025px) {
-	#gHeader .gNavi a:hover {
+	#gHeader .gNavi > ul > li:hover > a,
+	#gHeader .gNavi > ul > li:focus-within > a {
 		color: var(--color-blue);
+	}
+	#gHeader .gNavi li:hover .drop,
+	#gHeader .gNavi li:focus-within .drop {
+		opacity: 1;
+		visibility: visible;
+	}
+	#gHeader .gNavi .drop a:hover {
+		opacity: 0.7;
 	}
 }
 @media all and (min-width: 897px) {
@@ -319,16 +359,16 @@ button {
 	}
 }
 
-/* メニュー本体（Figma にデザインなし・仮） */
+/* メニュー本体（2026-12-17 Figma「header-1124」状態=開く：白地。エリアボタン＋サイトマップ。高さは中身なり（1366px で 507px）） */
 #gHeader .menuBox {
 	position: fixed;
 	top: var(--header-h);
 	left: 0;
 	z-index: 1;
 	width: 100%;
-	height: calc(100svh - var(--header-h));
+	max-height: calc(100svh - var(--header-h));
 	overflow-y: auto;
-	background: #f6f6f6;
+	background: #fff;
 	opacity: 0;
 	visibility: hidden;
 	transition: opacity 0.3s, visibility 0.3s;
@@ -340,7 +380,14 @@ button {
 #gHeader .menuInner {
 	max-width: 136.6rem;
 	margin: 0 auto;
-	padding: 6rem 6.4rem 8rem;
+	padding: 2.5rem 6.4rem 6.9rem 6.55rem;
+}
+#gHeader .menuInner .fAreaList {
+	margin-top: 2.7rem;
+}
+#gHeader .menuInner .sitemap {
+	margin-top: 3.4rem;
+	padding-left: 0.55rem;
 }
 @media all and (max-width: 896px) {
 	#gHeader .menuInner {
@@ -350,48 +397,60 @@ button {
 
 /*------------------------------------------------------------
 	サイトマップ（フッターとメニューで共通）
+	2026-12-17 Figma「フッター-1207」：5列（左端 0／240／522／739／1015px）、見出しは青。
+	3列目（CSR活動＋会社情報）と5列目（お問い合わせ＋採用情報）は見出しを2つ縦に並べる。
+	項目は 14px・行の高さ 20px・項目の間 10px（2行の項目は 20px 間隔）。1・2列目は字間 0、3〜5列目は 0.05em
+	外部リンクのアイコン（.ext）は 14px（フッターのみ。メニューには付かない）
 ------------------------------------------------------------*/
 .sitemap {
-	display: flex;
-	gap: 5.7rem;
+	display: grid;
+	grid-template-columns: 24rem 28.2rem 21.7rem 27.6rem 1fr;
 }
-.sitemap .col:nth-child(1) { width: 18.2rem; }
-.sitemap .col:nth-child(2) { width: 24.1rem; }
-.sitemap .col:nth-child(3) { width: 19.7rem; }
-.sitemap .col:nth-child(4) { width: 18.2rem; }
 .sitemap .ttl {
+	color: var(--color-blue);
 	font-size: 1.6rem;
 	font-weight: 700;
 	line-height: 2.4rem;
 	letter-spacing: 0.05em;
 }
+.sitemap ul + .ttl {
+	margin-top: 2.9rem;
+}
 .sitemap ul {
-	margin-top: 1.1rem;
+	margin-top: 1.6rem;
 }
 .sitemap li {
 	position: relative;
 	padding-left: 2.1rem;
 	font-size: 1.4rem;
-	line-height: 3rem;
+	line-height: 2rem;
 	letter-spacing: 0.05em;
 	white-space: nowrap;
+}
+.sitemap .ls0 li {
+	letter-spacing: 0;
+}
+.sitemap li + li {
+	margin-top: 1rem;
 }
 .sitemap li::before {
 	content: "";
 	position: absolute;
-	top: 1.35rem;
+	top: 0.85rem;
 	left: 0.7rem;
 	width: 0.4rem;
 	height: 0.4rem;
 	background: currentColor;
 	border-radius: 50%;
 }
-.sitemap .ext::after {
+.sitemap .ext::after,
+#gFooter .fLinks .ext::after {
 	content: "";
-	width: 1.1rem;
-	height: 1.1rem;
-	margin-left: 0.4rem;
+	width: 1.4rem;
+	height: 1.4rem;
+	margin-left: 0.8rem;
 	display: inline-block;
+	vertical-align: -0.1rem;
 	background: url(../img/common/icon_ext.svg) no-repeat center / contain;
 }
 @media all and (min-width: 897px) {
@@ -399,17 +458,23 @@ button {
 		color: var(--color-blue);
 	}
 }
+@media all and (min-width: 897px) and (max-width: 1024px) {
+	.sitemap {
+		grid-template-columns: repeat(3, auto);
+		justify-content: space-between;
+		gap: 4rem 2rem;
+	}
+}
 @media all and (max-width: 896px) {
 	.sitemap {
-		display: grid;
 		grid-template-columns: 1fr 1fr;
 		gap: 3.2rem 1.6rem;
 	}
-	.sitemap .col:nth-child(n) {
-		width: auto;
-	}
 	.sitemap .ttl {
 		font-size: 1.5rem;
+	}
+	.sitemap ul + .ttl {
+		margin-top: 2.4rem;
 	}
 	.sitemap ul {
 		margin-top: 0.8rem;
@@ -430,6 +495,12 @@ button {
 	}
 	.sitemap li br {
 		display: none;
+	}
+	.sitemap .ext::after,
+	#gFooter .fLinks .ext::after {
+		width: 1.2rem;
+		height: 1.2rem;
+		margin-left: 0.4rem;
 	}
 }
 
@@ -665,10 +736,10 @@ button {
 #gFooter .fInner {
 	max-width: 136.6rem;
 	margin: 0 auto;
-	padding: 10.5rem 6.4rem 3rem;
+	padding: 10.5rem 6.4rem 2.4rem; /* 2026-12-17 フッター-1207：下の余白 30 → 24px */
 }
 /* 全国138拠点 */
-#gFooter .fAreaTtl {
+.fAreaTtl {
 	display: flex;
 	justify-content: center;
 	gap: 2.3rem;
@@ -676,18 +747,18 @@ button {
 	font-weight: 500;
 	line-height: 2.4rem;
 }
-#gFooter .fAreaTtl .blue {
+.fAreaTtl .blue {
 	color: var(--color-blue);
 	font-weight: 700;
 	letter-spacing: 0.05em;
 }
-#gFooter .fAreaList {
+.fAreaList {
 	margin-top: 4.6rem;
 	display: grid;
 	grid-template-columns: repeat(8, 1fr);
 	gap: 2rem;
 }
-#gFooter .fAreaList a {
+.fAreaList a {
 	position: relative;
 	height: 4.8rem;
 	padding-right: 0.4rem;
@@ -701,7 +772,7 @@ button {
 	border: 1px solid var(--color-line);
 	border-radius: 0.6rem;
 }
-#gFooter .fAreaList a::after {
+.fAreaList a::after {
 	content: "";
 	position: absolute;
 	top: 1.7rem;
@@ -718,16 +789,16 @@ button {
 }
 /* 会社情報ボックス */
 #gFooter .fInfo {
-	height: 15.2rem;
-	margin-top: 4.2rem;
-	padding: 2.2rem 0 0 5.3rem;
+	height: 15.7rem; /* 2026-12-17 フッター-1207：152 → 157px */
+	margin-top: 6.7rem; /* 2026-12-17 サイトマップの行の高さを 20px にしたので、カンプ y672 に合わせて 4.2 → 6.7rem */
+	padding: 2.3rem 0 0 5.3rem;
 	display: grid;
 	grid-template-columns: 40.2rem 45.8rem 1fr;
 	background: #fff;
 	border-radius: 0.6rem;
 }
 #gFooter .fLogo {
-	margin-top: 2.5rem;
+	margin-top: 2.6rem;
 	display: flex;
 	align-items: flex-start;
 	align-self: start;
@@ -748,7 +819,7 @@ button {
 #gFooter .fBtn {
 	width: 33rem;
 	height: 3.6rem;
-	margin-top: 1.6rem;
+	margin-top: 1.8rem;
 	margin-left: -0.1rem;
 	display: flex;
 	justify-content: center;
@@ -770,13 +841,14 @@ button {
 	color: var(--color-btn);
 }
 #gFooter .fLinks .ttl {
+	color: var(--color-blue); /* 2026-12-17 フッター-1207 で青に */
 	font-size: 1.6rem;
 	font-weight: 700;
 	line-height: 2.4rem;
 	letter-spacing: 0.05em;
 }
 #gFooter .fLinks ul {
-	margin-top: 0.5rem;
+	margin-top: 0.7rem;
 	font-size: 1.4rem;
 	line-height: 2.6rem;
 }
@@ -787,7 +859,7 @@ button {
 	font-size: inherit;
 }
 #gFooter .copyright {
-	margin-top: 2.2rem;
+	margin-top: 2.3rem;
 	color: var(--color-gray);
 	font-size: 1.4rem;
 	line-height: 2.4rem;
@@ -795,7 +867,7 @@ button {
 	text-align: center;
 }
 @media all and (min-width: 897px) {
-	#gFooter .fAreaList a:hover {
+	.fAreaList a:hover {
 		color: var(--color-blue);
 		border-color: var(--color-blue);
 	}
@@ -812,7 +884,7 @@ button {
 		padding-left: 4rem;
 		padding-right: 4rem;
 	}
-	#gFooter .fAreaList {
+	.fAreaList {
 		grid-template-columns: repeat(4, 1fr);
 		gap: 1.2rem 2rem;
 	}
@@ -838,7 +910,7 @@ button {
 	#gFooter .fInner {
 		padding: 5.6rem 2rem 2.4rem;
 	}
-	#gFooter .fAreaTtl {
+	.fAreaTtl {
 		flex-direction: column;
 		align-items: center;
 		gap: 0.8rem;
@@ -846,19 +918,19 @@ button {
 		line-height: 2.2rem;
 		text-align: center;
 	}
-	#gFooter .fAreaTtl .blue {
+	.fAreaTtl .blue {
 		font-size: 1.8rem;
 	}
-	#gFooter .fAreaList {
+	.fAreaList {
 		margin-top: 2.4rem;
 		grid-template-columns: 1fr 1fr;
 		gap: 1rem;
 	}
-	#gFooter .fAreaList a {
+	.fAreaList a {
 		height: 4.4rem;
 		font-size: 1.3rem;
 	}
-	#gFooter .fAreaList a::after {
+	.fAreaList a::after {
 		top: 1.5rem;
 	}
 	#gFooter .sitemap {
@@ -1122,6 +1194,12 @@ button {
 	background: currentColor;
 	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 14'%3E%3Cpath d='M1.206 14 8 7 1.206 0 0 1.2425 5.5881 7 0 12.7575z'/%3E%3C/svg%3E") no-repeat center / contain;
 	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 14'%3E%3Cpath d='M1.206 14 8 7 1.206 0 0 1.2425 5.5881 7 0 12.7575z'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+/* 文字を中央に（Figma「btn2-1127」：文字の枠は左 40px〜右 40px で中央ぞろえ。2026-12-17 LP導線で使用） */
+.btn01.is-center {
+	padding-left: 4rem;
+	justify-content: center;
+	text-align: center;
 }
 @media all and (min-width: 897px) {
 	a.btn01:hover,

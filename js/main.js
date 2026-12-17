@@ -65,7 +65,7 @@
 	------------------------------------------------------------*/
 	var slide = document.querySelector('.js-mvSlide');
 	var mvCatch = document.querySelector('.js-mvCatch');
-	var DARK_SLIDES = [1, 4]; // 暗い写真（0 始まり。2・5枚目）。キャッチを白文字＋黒のぼかしにする（2026-11-16 Figma「HeroImage_Fade_Slideshow_1116」）
+	var DARK_SLIDES = [1, 4]; // 暗い写真（0 始まり。2・5枚目）。キャッチを白文字にし、後ろのぼかし文字を消す（2026-12-17 カンプ。前は黒のぼかし）
 	if (slide) {
 		var imgs = slide.querySelectorAll('img');
 		var current = 0;

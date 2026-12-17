@@ -99,7 +99,7 @@
 /* キャッチコピー（2026-11-16 Figma「HeroImage_Fade_Slideshow_1116」11342:21263：copy は x61・y282（ページでは y391）、50px（「設備」「使命」だけ 52px・#009CE5）、行間 142%、字間 3%）
    行ボックスの高さは 52px の行に合わせて 73.84px で固定（前回までの位置 top 36.95rem はそのまま）
    明るい写真：文字 #3A5F74、後ろに白のぼかし文字（白・線 6px 外側・レイヤーブラー 7.1）
-   暗い写真（2・5枚目。.is-dark）：文字が白、後ろのぼかしが #1A1A1A（線は 60%）。写真と同じ 1.2 秒で切替 */
+   暗い写真（2・5枚目。.is-dark）：文字が白。後ろのぼかし文字は出さない（2026-12-17 カンプで黒のぼかし文字が非表示に。前は #1A1A1A・線 60%）。写真と同じ 1.2 秒で切替 */
 #main .mvCatch {
 	--catch-color: #3a5f74;
 	--glow-color: #fff;
@@ -116,8 +116,9 @@
 }
 #main .mvCatch.is-dark {
 	--catch-color: #fff;
-	--glow-color: #1a1a1a;
-	--glow-stroke: rgba(26, 26, 26, 0.6);
+}
+#main .mvCatch.is-dark .glow {
+	opacity: 0;
 }
 #main .mvCatch .line {
 	position: relative;
@@ -141,7 +142,7 @@
 	-webkit-text-stroke: 1.2rem var(--glow-stroke); /* Figma は外側 6px → 中央線 12px の外半分 */
 	paint-order: stroke fill;
 	filter: blur(0.355rem); /* Figma のレイヤーブラー 7.1 ＝ CSS の blur 3.55px */
-	transition: color 1.2s ease, -webkit-text-stroke-color 1.2s ease;
+	transition: opacity 1.2s ease;
 	pointer-events: none;
 	user-select: none;
 }
@@ -720,7 +721,8 @@
 }
 /* タブごとのテーマ色（Figma「製品タブ-1007-A」：01 黄／02 青／03 青緑／04 水色）
    --btn-hover：ボタン（Figma「btn2-1022 製品タブ01〜04」）の hover の地の色。ボタンの文字と「>」は --theme
-   2026-10-22 カンプ：04 は文字を白 → #184080、選択中のタブ #93D5F4 → #9ED9FD、背景グラデの中間色 #7BCBF1 23% → #97D6FD 50% */
+   2026-10-22 カンプ：04 は文字を白 → #184080、選択中のタブ #93D5F4 → #9ED9FD、背景グラデの中間色 #7BCBF1 23% → #97D6FD 50% 
+   2026-12-17 ライブラリ LP青 #184080 → LP-青-1105 #115089 に統一（04 の --theme も） */
 #main .prodTabs [role="tab"]:nth-child(1),
 #main .tabPanel:nth-child(1) { --on-bg: #ffe49f; --theme: #eb9533; --btn-hover: #eb9533; --panel-bg: linear-gradient(150.4deg, #ffe49f 9.3%, #f5fbfe 79.6%); }
 #main .prodTabs [role="tab"]:nth-child(2),
@@ -728,7 +730,7 @@
 #main .prodTabs [role="tab"]:nth-child(3),
 #main .tabPanel:nth-child(3) { --on-bg: #b1e2eb; --theme: #1b8b99; --btn-hover: #1c9dad; --panel-bg: linear-gradient(150.4deg, #9fdde5 9.3%, #f5fbfe 79.6%); }
 #main .prodTabs [role="tab"]:nth-child(4),
-#main .tabPanel:nth-child(4) { --on-bg: #9ed9fd; --theme: #184080; --btn-hover: #0b669e; --panel-bg: linear-gradient(150.4deg, #009ce5 9.3%, #97d6fd 44.45%, #f5fbfe 79.6%); }
+#main .tabPanel:nth-child(4) { --on-bg: #9ed9fd; --theme: #115089; --btn-hover: #0b669e; --panel-bg: linear-gradient(150.4deg, #009ce5 9.3%, #97d6fd 44.45%, #f5fbfe 79.6%); }
 #main .tabList button {
 	position: relative;
 	width: 27.6rem;
@@ -1630,6 +1632,30 @@
 	top: 1.7rem;
 	left: 2.5rem;
 	width: 3.5rem;
+}
+/* 右端のアイコン（2026-12-17 Figma「トップページ-その他-120」）：外部リンクは 14px の別窓アイコン、修理保証は「>」。どちらも右端から 25px・青
+   修理保証は文字の右に PDF アイコン（12×16、文字から 8px） */
+#main .otherLinks a::after {
+	content: "";
+	position: absolute;
+	top: 50%;
+	right: 2.5rem;
+	width: 1.4rem;
+	height: 1.4rem;
+	margin-top: -0.7rem;
+	background: url(../img/common/icon_ext_blue.svg) no-repeat center / contain;
+}
+#main .otherLinks a.pdf::after {
+	width: 0.8rem;
+	margin-top: -0.7rem;
+	background-image: url(../img/common/btn_chevron.svg);
+}
+#main .otherLinks .pdfIcon {
+	width: 1.2rem;
+	height: 1.6rem;
+	margin-left: 0.8rem;
+	flex-shrink: 0;
+	background: url(../img/common/icon_pdf_blue.svg) no-repeat center / contain;
 }
 @media all and (min-width: 897px) {
 	#main .otherLinks a:hover {
